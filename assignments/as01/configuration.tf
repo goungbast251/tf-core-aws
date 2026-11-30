@@ -31,7 +31,7 @@ resource "aws_security_group" "web" {
   name        = "${local.namespace}-sg-${local.aws_security_group.name}"
   description = local.aws_security_group.description
 
-   tags = {
+  tags = {
     Name    = "as01-sg-web"
     Role    = "web"
     Project = "as01-web"

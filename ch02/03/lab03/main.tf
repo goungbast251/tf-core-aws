@@ -11,7 +11,7 @@ resource "aws_security_group" "instance" {
   tags = {
     name = "${local.namespace}-sg-instance"
   }
-  }
+}
 
 resource "aws_iam_role" "instance" {
   name = "${local.namespace}-aimrole-instance"
@@ -19,20 +19,20 @@ resource "aws_iam_role" "instance" {
 
   assume_role_policy = jsonencode(
     {
-    Version= "2012-10-17",
-    Statement = [{
-            Effect = "Allow",
-            Action = ["sts:AssumeRole"],
-            Principal = {
-                Service = ["ec2.amazonaws.com"]
-            }
-        }]
+      Version = "2012-10-17",
+      Statement = [{
+        Effect = "Allow",
+        Action = ["sts:AssumeRole"],
+        Principal = {
+          Service = ["ec2.amazonaws.com"]
+        }
+      }]
     }
   )
 }
 
 resource "aws_iam_role_policy_attachment" "instance" {
-  role = aws_iam_role.instance.name
+  role       = aws_iam_role.instance.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
@@ -46,14 +46,14 @@ resource "aws_iam_instance_profile" "instance" {
 }
 
 resource "aws_instance" "ssm_test" {
-  ami = "ami-0c003e98ceffee43e"
-  instance_type = "t3.micro"
+  ami                    = "ami-0c003e98ceffee43e"
+  instance_type          = "t3.micro"
   vpc_security_group_ids = [aws_security_group.instance.id]
-  iam_instance_profile = aws_iam_instance_profile.instance.name
+  iam_instance_profile   = aws_iam_instance_profile.instance.name
 
-  depends_on = [ aws_iam_role_policy_attachment.instance ]
+  depends_on = [aws_iam_role_policy_attachment.instance]
 
   tags = {
     "Name" = "${local.namespace}-instance-ssmtest"
   }
-  }
+}
