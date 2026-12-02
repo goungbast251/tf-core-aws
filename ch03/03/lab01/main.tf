@@ -28,8 +28,8 @@ resource "aws_security_group" "that" {
   }
 
   lifecycle {
-    ignore_changes = [ tags ]
-    create_before_destroy = true
-    replace_triggered_by = [ aws_security_group.this ]
+#    ignore_changes = [ tags ]
+#   create_before_destroy = true
+#  replace_triggered_by = [ aws_security_group.this ]
   }
 }
