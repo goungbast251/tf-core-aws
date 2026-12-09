@@ -1,1 +1,1 @@
-# TF Core
+# Terraform Core
